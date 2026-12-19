@@ -1,0 +1,1 @@
+export{u as getCandidate}from"./access-C2ZdC9CL.js";

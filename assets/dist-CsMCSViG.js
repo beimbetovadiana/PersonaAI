@@ -1,0 +1,1 @@
+var e={name:`vector`,setup:async(e,t)=>({emscriptenOpts:t,bundlePath:new URL(`/PersonaAI/assets/vector.tar-CIo18xSR.gz`,``+import.meta.url)})};export{e as vector};

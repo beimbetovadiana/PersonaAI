@@ -1,0 +1,1 @@
+var e=class{constructor(){throw Error(`В демо-версии недоступно`)}},t=()=>{throw Error(`В демо-версии недоступно`)};export{t as n,e as t};

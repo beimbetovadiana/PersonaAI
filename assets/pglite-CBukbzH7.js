@@ -1,0 +1,1 @@
+export{n as PGlite}from"./pglite-BWZbNz3k.js";
