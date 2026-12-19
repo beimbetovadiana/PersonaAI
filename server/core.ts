@@ -23,6 +23,14 @@ export class HttpError extends Error {
   constructor(status: number, message: string) { super(message); this.status = status; }
 }
 
+/** Ответ на ожидаемую ошибку; null — ошибка внутренняя. */
+export function errorResponse(err: any): { status: number; body: object } | null {
+  if (err instanceof HttpError) return { status: err.status, body: { error: err.message, ...((err as any).duplicates ? { duplicates: (err as any).duplicates } : {}) } };
+  if (err?.code === "23505") return { status: 409, body: { error: "Такая запись уже существует" } };
+  if (err?.code === "23503") return { status: 400, body: { error: "Указана несуществующая связанная запись" } };
+  return null;
+}
+
 // ---------- БД: PGlite (встроенный PostgreSQL) или внешний PostgreSQL ----------
 export interface Q { query<T = any>(sql: string, params?: unknown[]): Promise<T[]> }
 export interface Db extends Q { tx<T>(fn: (q: Q) => Promise<T>): Promise<T>; close(): Promise<void> }

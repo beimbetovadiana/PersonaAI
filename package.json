@@ -11,6 +11,7 @@
     "dev": "node --watch server/index.ts",
     "dev:web": "vite",
     "build": "vite build",
+    "build:demo": "vite build --config demo/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --test --test-concurrency=1 \"tests/*.test.ts\""
   },
@@ -34,12 +35,14 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@noble/hashes": "^2.5.1",
     "@types/node": "^26.6.12",
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "buffer": "^6.0.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
   }

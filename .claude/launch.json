@@ -1,1 +1,7 @@
-{"version":"0.0.1","configurations":[{"name":"persona-ai","runtimeExecutable":".tools/node/node.exe","runtimeArgs":["server/index.ts"],"port":3100}]}
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "persona-ai", "runtimeExecutable": ".tools/node/node.exe", "runtimeArgs": ["server/index.ts"], "port": 3100 },
+    { "name": "demo", "runtimeExecutable": ".tools/node/node.exe", "runtimeArgs": ["node_modules/vite/bin/vite.js", "preview", "--config", "demo/vite.config.ts", "--port", "4173", "--strictPort"], "port": 4173 }
+  ]
+}

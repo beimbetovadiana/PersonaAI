@@ -35,7 +35,7 @@ async function library(q: Q) {
     { kind: "task", title: "Изучить регламенты подразделения", day: 14 }, { kind: "task", title: "Выполнить первую самостоятельную задачу", day: 30 }, { kind: "task", title: "Подвести итоги с руководителем", day: 85 },
   ])]);
 }
-/** Простой вход владельца в демо-режиме. Пароль слабый: только для запуска на своём компьютере. */
+/** Простой вход владельца в демо-режиме. Пароль слабый: только для своего компьютера и браузерного демо. */
 export async function ensureDemoOwner() {
   await db.query("INSERT INTO users(email,password_hash,full_name,role,org_unit_id) SELECT 'login',$1,'Владелец','hr_director',id FROM org_units WHERE parent_id IS NULL ORDER BY id LIMIT 1 ON CONFLICT (email) DO NOTHING", [hashPassword("123456")]);
 }
